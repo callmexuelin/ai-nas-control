@@ -1,0 +1,20 @@
+[Unit]
+Description=AI-NAS Main Application
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ai-nas/AI-NAS/ai_nas
+ExecStart=/bin/bash /home/ai-nas/AI-NAS/ai_nas/quick_start.sh
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+# 用户服务配置
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

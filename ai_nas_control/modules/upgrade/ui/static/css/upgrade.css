@@ -1,0 +1,366 @@
+/* AI-NAS 升级界面样式 - 参照监控模块风格 */
+
+/* 完全无滚动条设计 - 任何尺寸都适配 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #f8f9fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* 主容器 - 完全填满屏幕 */
+.dashboard-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: white;
+}
+
+/* 导航栏 - 最小高度 */
+.navbar {
+    flex-shrink: 0;
+    height: min(56px, 8vh);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+/* 主内容区域 - 自适应内容高度 */
+.main-content {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: min(0.5rem, 1vh);
+    gap: min(0.5rem, 1vh);
+    min-height: 0;
+}
+
+/* 卡片样式 */
+.upgrade-card, .log-card, .system-info-card {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    background: white;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* 让卡片填充其容器高度 */
+}
+
+/* 卡片内容区域 */
+.upgrade-card .card-body, .log-card .card-body, .system-info-card .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: min(0.5rem, 1vh);
+    overflow: hidden;
+    min-height: 0;
+    flex: 1; /* 让内容区域填充卡片高度 */
+}
+
+/* 升级卡片内容布局 */
+.upgrade-card .card-body {
+    justify-content: flex-start;
+    gap: min(0.5rem, 1vh);
+}
+
+/* 版本信息样式 */
+.version-info {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: min(0.5rem, 1vh);
+    margin-bottom: min(0.5rem, 1vh);
+    flex-shrink: 0;
+}
+
+/* 内容容器 - 自适应高度 */
+.content-wrapper {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* 日志卡片填充剩余空间 */
+.log-section .log-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* 日志区域 - 占用剩余空间 */
+.log-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.upgrade-card .card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 8px 8px 0 0;
+    padding: min(0.75rem, 1.5vh);
+}
+
+.log-card .card-header, .system-info-card .card-header {
+    background: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    padding: min(0.25rem, 0.5vh);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px 10px 0 0;
+}
+
+.card-title {
+    font-size: min(16px, 2.5vw);
+    font-weight: 600;
+    margin: 0;
+}
+
+.card-title i {
+    margin-right: 0.5rem;
+}
+
+/* 版本信息样式 */
+.version-info {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: min(1rem, 2vh);
+    margin-bottom: min(1rem, 2vh);
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: min(0.25rem, 0.5vh) 0;
+    border-bottom: 1px solid #e9ecef;
+    flex-shrink: 0;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+/* 系统信息项特殊样式 */
+.system-info .info-item {
+    padding: min(0.4rem, 0.8vh) 0;
+    margin-bottom: 0;
+}
+
+.system-info .info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: min(14px, 2vw);
+}
+
+.info-value {
+    color: #212529;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: min(13px, 1.8vw);
+}
+
+/* 状态指示器 */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: min(0.25rem, 0.5vh) min(0.5rem, 1vw);
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: min(12px, 1.5vw);
+}
+
+.status-idle {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+.status-checking {
+    background: #bee3f8;
+    color: #2b6cb0;
+}
+
+.status-update-available {
+    background: #c6f6d5;
+    color: #2f855a;
+}
+
+.status-upgrading {
+    background: #fed7d7;
+    color: #c53030;
+}
+
+.status-success {
+    background: #c6f6d5;
+    color: #2f855a;
+}
+
+.status-error {
+    background: #fed7d7;
+    color: #c53030;
+}
+
+/* 操作按钮样式 */
+.action-buttons {
+    padding: min(0.5rem, 1vh);
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.btn {
+    font-size: min(14px, 2vw);
+    padding: min(0.4rem, 0.8vh) min(0.8rem, 1.6vw);
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-success {
+    background: #28a745;
+    border-color: #28a745;
+}
+
+.btn-primary {
+    background: #007bff;
+    border-color: #007bff;
+}
+
+.btn-warning {
+    background: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+}
+
+/* 日志容器样式 */
+.log-container {
+    flex: 1;
+    padding: 0;
+    overflow: hidden;
+    background: #1a202c;
+    border-radius: 0 0 10px 10px;
+}
+
+.log-content {
+    height: 100%;
+    background: #1a202c;
+    color: #e2e8f0;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: min(12px, 1.5vw);
+    padding: min(0.5rem, 1vh);
+    overflow-y: auto;
+    border-radius: 0 0 6px 6px;
+}
+
+.log-entry {
+    margin-bottom: min(0.125rem, 0.25vh);
+    padding: min(0.0625rem, 0.125vh) 0;
+    line-height: 1.3;
+}
+
+.log-timestamp {
+    color: #a0aec0;
+    margin-right: 0.5rem;
+}
+
+.log-info {
+    color: #68d391;
+}
+
+.log-warning {
+    color: #f6e05e;
+}
+
+.log-error {
+    color: #fc8181;
+}
+
+/* 系统信息样式 */
+.system-info {
+    padding: min(0.25rem, 0.5vh);
+    background: #f8f9fa;
+    border-radius: 0 0 10px 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: min(0.25rem, 0.5vh);
+    flex: 1; /* 让系统信息填充卡片内容区域 */
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .main-content {
+        padding: min(0.5rem, 1vh);
+    }
+    
+    .upgrade-control-section {
+        margin-bottom: min(0.5rem, 1vh);
+    }
+    
+    .version-info {
+        padding: min(0.75rem, 1.5vh);
+    }
+    
+    .action-buttons .row > div {
+        margin-bottom: min(0.5rem, 1vh);
+    }
+    
+    .btn {
+        font-size: min(12px, 3vw);
+        padding: min(0.4rem, 0.8vh) min(0.8rem, 1.6vw);
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* 滚动条样式 */
+.log-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.log-content::-webkit-scrollbar-track {
+    background: #2d3748;
+}
+
+.log-content::-webkit-scrollbar-thumb {
+    background: #4a5568;
+    border-radius: 3px;
+}
+
+.log-content::-webkit-scrollbar-thumb:hover {
+    background: #718096;
+}

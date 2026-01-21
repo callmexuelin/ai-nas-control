@@ -1,0 +1,20 @@
+[Unit]
+Description=AI-NAS Upgrade System
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ai-nas/AI-NAS/ai-nas-control
+ExecStart=/home/ai-nas/miniconda3/bin/python /home/ai-nas/AI-NAS/ai-nas-control/main.py --upgrade
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+# 用户服务配置
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

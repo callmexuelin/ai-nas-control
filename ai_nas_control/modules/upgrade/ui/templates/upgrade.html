@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-NAS 系统升级</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/upgrade.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-rocket"></i> AI-NAS 升级中心
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" id="main-system-link" href="#" target="_blank">
+                    <i class="fas fa-external-link-alt"></i> 返回主系统
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="dashboard-container">
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 上半部分：升级控制 + 系统信息 -->
+            <div class="content-wrapper">
+                <div class="row g-3">
+                    <!-- 左侧：升级控制 -->
+                    <div class="col-lg-6 d-flex">
+                        <div class="card upgrade-card w-100">
+                            <div class="card-body">
+                                <!-- 版本信息 -->
+                                <div class="version-info">
+                                    <div class="info-item">
+                                        <span class="info-label">系统状态</span>
+                                        <span class="status-indicator status-idle" id="current-status">正在加载...</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">当前版本</span>
+                                        <span class="info-value" id="current-version">加载中...</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">最新版本</span>
+                                        <span class="info-value" id="latest-version">检查中...</span>
+                                    </div>
+                                </div>
+
+                                <!-- 操作按钮 -->
+                                <div class="action-buttons">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <button class="btn btn-success w-100" id="check-btn" onclick="checkUpdates()">
+                                                <i class="fas fa-search"></i> 检查更新
+                                            </button>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <button class="btn btn-primary w-100" id="upgrade-btn" onclick="startUpgrade()" disabled>
+                                                <i class="fas fa-rocket"></i> 开始升级
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：系统信息 -->
+                    <div class="col-lg-6 d-flex">
+                        <div class="card system-info-card w-100">
+                            <div class="card-header">
+                                <h6 class="card-title">
+                                    <i class="fas fa-info-circle"></i> 系统信息
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="system-info">
+                                    <div class="info-item">
+                                        <span class="info-label">运行时间</span>
+                                        <span class="info-value" id="system-uptime">计算中...</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">服务状态</span>
+                                        <span class="info-value" id="service-status">检查中...</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">最后升级</span>
+                                        <span class="info-value" id="last-upgrade">无记录</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">升级次数</span>
+                                        <span class="info-value" id="upgrade-count">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下半部分：AI-NAS日志 -->
+            <div class="log-section">
+                <div class="card log-card">
+                    <div class="card-header">
+                        <h6 class="card-title">
+                            <i class="fas fa-terminal"></i> AI-NAS 日志
+                        </h6>
+                        <div class="btn-group">
+                            <button class="btn btn-sm btn-outline-primary" onclick="loadAiNasLogs()" title="刷新日志">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="clearLog()">清空</button>
+                        </div>
+                    </div>
+                    <div class="card-body log-container">
+                        <div class="log-content" id="log-content">
+                            <div class="log-entry">
+                                <span class="log-timestamp">[系统]</span>
+                                <span class="log-info">AI-NAS 升级界面已加载</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 动态设置主系统链接（使用当前主机名和配置的端口）
+        (function() {
+            const aiNasPort = '8000'; // 可以从配置API获取，暂时使用默认值
+            const hostname = window.location.hostname;
+            const mainSystemLink = document.getElementById('main-system-link');
+            if (mainSystemLink) {
+                mainSystemLink.href = `http://${hostname}:${aiNasPort}`;
+            }
+        })();
+    </script>
+    <script src="/static/js/upgrade.js"></script>
+</body>
+</html>
